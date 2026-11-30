@@ -340,9 +340,11 @@ td .c-tag{margin:0}
 .rpc-badge{font-size:11px;font-weight:bold;padding:2px 9px;border-radius:12px;display:inline-block}
 .rpc-badge.done{background:#dcfce7;color:#15803d;border:1px solid #86efac}
 .rpc-badge.pend{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.rpc-badge.amber{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]) .rpc-badge.done{background:#14532d;color:#86efac;border-color:#166534}
   :root:not([data-theme=light]) .rpc-badge.pend{background:#7f1d1d;color:#fca5a5;border-color:#991b1b}
+  :root:not([data-theme=light]) .rpc-badge.amber{background:#78350f;color:#fde68a;border-color:#b45309}
 }
 .room-prog-card .pb{margin:6px 0;height:18px}
 .room-prog-card .pb span{line-height:18px;font-size:11px}
@@ -354,6 +356,15 @@ td .c-tag{margin:0}
 .rtb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .rtb.rtb-warn{border-color:#fca5a5;color:#dc2626}
 .rtb.rtb-warn.on{background:#dc2626;color:#fff;border-color:#dc2626}
+.rtb.rtb-amber{border-color:#fcd34d;color:#d97706}
+.rtb.rtb-amber.on{background:#d97706;color:#fff;border-color:#d97706}
+.c-badge.c-conn-done{background:#0284c7;color:#fff}
+.c-badge.c-conn-pend{background:#d97706;color:#fff}
+.cfb.amber{color:#d97706;border-color:#fcd34d}
+.cfb.amber.on{background:#d97706;color:#fff;border-color:#d97706}
+.rcf.amber{color:#d97706;border-color:#fcd34d}
+.rcf.amber.on{background:#d97706;color:#fff;border-color:#d97706}
+tr.row-unconn td{background:rgba(217,119,6,.04)}
 
 /* Device stat card */
 .dev-stat-card{padding:8px 10px;border-radius:8px;margin-bottom:8px;border:1px solid var(--line)}
@@ -580,18 +591,30 @@ const I18N = {
     devCount: 'thiết bị',
     cableEnds: 'đầu dây cáp',
     unmarkedNotice: ' · (chưa đánh dấu trên bản vẽ)',
-    roomProgTitle: 'Tiến độ kéo dây phòng',
+    roomProgTitle: 'Tiến độ thi công phòng',
     allRoomDone: '✓ ĐÃ KÉO ĐỦ HẾT DÂY',
     roomRemaining: '⏳ CÒN {n} DÂY CHƯA KÉO',
+    allRoomConnDone: '✓ ĐÃ ĐẤU ĐỦ HẾT DÂY',
+    roomConnRemaining: '⚡ CÒN {n} DÂY CHƯA ĐẤU',
     tabDev: 'Thiết bị',
-    tabUnpulled: 'Dây chưa kéo',
+    tabUnpulled: 'Chưa kéo',
+    tabUnconn: 'Chưa đấu',
+    tabConn: 'Đã đấu',
     tabAllCables: 'Tất cả dây',
     filterContr: 'Lọc nhà thầu:',
     filterAll: 'Tất cả',
     filterPendingOnly: 'Chỉ chưa kéo',
+    filterUnconnOnly: 'Chỉ chưa đấu',
+    filterAllStatus: 'Tất cả TT',
+    filterConnOne: 'Đã đấu 1 đầu',
+    filterUnconnBoth: 'Chưa đấu (0/2)',
+    filterConnFull: 'Đã đấu đủ (2/2)',
+    filterPullDone: 'Đã kéo',
+    filterPullPending: 'Chưa kéo',
     filterShowAll: 'Hiện tất cả',
     filterDevPh: 'Lọc thiết bị theo mã / tên...',
     roomAllDoneNotice: '✓ Tuyệt vời! Toàn bộ {n} dây trong phòng này đã hoàn thành kéo dây.',
+    roomAllConnDoneNotice: '✓ Tuyệt vời! Toàn bộ {n} dây trong phòng này đã hoàn thành đấu nối (đủ 2 đầu).',
     colCableId: 'Mã / Loại / NT',
     colContr: 'Nhà thầu',
     colStatus: 'Trạng thái',
@@ -743,18 +766,30 @@ const I18N = {
     devCount: 'equipment',
     cableEnds: 'cable ends',
     unmarkedNotice: ' · (not marked on drawing)',
-    roomProgTitle: 'Room cable pulling progress',
+    roomProgTitle: 'Room construction progress',
     allRoomDone: '✓ ALL CABLES PULLED',
     roomRemaining: '⏳ {n} CABLES REMAINING',
+    allRoomConnDone: '✓ ALL CABLES CONNECTED',
+    roomConnRemaining: '⚡ {n} CABLES UNCONNECTED',
     tabDev: 'Equipment',
-    tabUnpulled: 'Unpulled Cables',
+    tabUnpulled: 'Unpulled',
+    tabUnconn: 'Unconnected',
+    tabConn: 'Connected',
     tabAllCables: 'All Cables',
     filterContr: 'Filter contractor:',
     filterAll: 'All',
     filterPendingOnly: 'Unpulled only',
+    filterUnconnOnly: 'Unconnected only',
+    filterAllStatus: 'All Status',
+    filterConnOne: '1 end connected',
+    filterUnconnBoth: 'Not connected (0/2)',
+    filterConnFull: 'Fully connected (2/2)',
+    filterPullDone: 'Pulled',
+    filterPullPending: 'Unpulled',
     filterShowAll: 'Show all',
     filterDevPh: 'Filter equipment by code / name...',
     roomAllDoneNotice: '✓ Excellent! All {n} cables in this room are completely pulled.',
+    roomAllConnDoneNotice: '✓ Excellent! All {n} cables in this room are completely connected (both ends).',
     colCableId: 'ID / Type / Contr',
     colContr: 'Contractor',
     colStatus: 'Status',
@@ -877,18 +912,38 @@ const t = k => (I18N[curLang] && I18N[curLang][k]) || I18N.vi[k] || k;
 function getDevStats(i) {
   const cabs = D.cab[i] || [];
   let p = 0;
+  let conn = 0;
+  let connOne = 0;
+  let connNone = 0;
   const un = [];
+  const unconn = [];
   cabs.forEach(c => {
     const info = CBL[c[0]];
-    if (info && info[1] === 1) p++;
+    const isP = info && info[1] === 1;
+    const cn = (info && info[3]) || 0;
+    if (isP) p++;
     else un.push(c);
+
+    if (cn >= 2) conn++;
+    else {
+      unconn.push(c);
+      if (cn === 1) connOne++;
+      else connNone++;
+    }
   });
   return {
     total: cabs.length,
     pulled: p,
     unpulled: un.length,
     unpulledList: un,
+    conn: conn,
+    unconn: unconn.length,
+    unconnList: unconn,
+    connOne: connOne,
+    connNone: connNone,
     isDone: cabs.length > 0 && un.length === 0,
+    isAllPulled: cabs.length > 0 && un.length === 0,
+    isAllConn: cabs.length > 0 && unconn.length === 0,
     hasNoCable: cabs.length === 0
   };
 }
@@ -1142,9 +1197,13 @@ function gotoDev(i){const k=pinOf[i];if(k!==undefined){pickPin(k);openDev(i);ret
 
 const roomActiveTab = {};
 let roomContrFilter = 'ALL';
+let roomUnconnSubFilter = 'ALL';
+let roomAllStatusFilter = 'ALL';
 let roomOnlyPendingDevs = false;
+let roomOnlyUnconnDevs = false;
 
 function panel(n,nomark){
+  sel=n;
   const r=R[n]||{d:[],n:['','']};const nm=r.n||['',''];
   setPaneMode('both');updatePaneTitle(t('room')+' '+n+(nm[0]?' · '+nm[0]:''));
   const curTab=roomActiveTab[n]||'dev';
@@ -1152,43 +1211,85 @@ function panel(n,nomark){
   const roomCables=getRoomCables(n);
   const totalC=roomCables.length;
   let pulledC=0;
+  let connC=0;
+  let connOneC=0;
+  let connZeroC=0;
   const unpulledCables=[];
-  const contrStats={HDC:{tot:0,p:0,un:0},NAUTICS:{tot:0,p:0,un:0},ST:{tot:0,p:0,un:0},Khac:{tot:0,p:0,un:0}};
+  const unconnCables=[];
+  const contrStats={
+    HDC:{tot:0,p:0,un:0,conn:0,unconn:0},
+    NAUTICS:{tot:0,p:0,un:0,conn:0,unconn:0},
+    ST:{tot:0,p:0,un:0,conn:0,unconn:0},
+    Khac:{tot:0,p:0,un:0,conn:0,unconn:0}
+  };
 
   roomCables.forEach(cid=>{
     const meta=CBL[cid]||[3,0,0,0,'',''];
     const cname=CONTR_NAMES[meta[0]]||'Khac';
     const isP=meta[1]===1;
-    if(isP)pulledC++;
+    const cn=meta[3]||0;
+    const isC=cn>=2;
+    if(isP) pulledC++;
     else unpulledCables.push(cid);
-    if(!contrStats[cname])contrStats[cname]={tot:0,p:0,un:0};
+
+    if(isC) connC++;
+    else {
+      unconnCables.push(cid);
+      if(cn===1) connOneC++;
+      else connZeroC++;
+    }
+
+    if(!contrStats[cname]) contrStats[cname]={tot:0,p:0,un:0,conn:0,unconn:0};
     contrStats[cname].tot++;
-    if(isP)contrStats[cname].p++;
-    else contrStats[cname].un++;
+    if(isP) contrStats[cname].p++; else contrStats[cname].un++;
+    if(isC) contrStats[cname].conn++; else contrStats[cname].unconn++;
   });
 
   const unpulledCount=totalC-pulledC;
-  const pct=totalC?Math.round(pulledC/totalC*100):0;
+  const unconnCount=totalC-connC;
+  const pctPull=totalC?Math.round(pulledC/totalC*100):0;
+  const pctConn=totalC?Math.round(connC/totalC*100):0;
   const isAllPulled=totalC>0&&unpulledCount===0;
+  const isAllConn=totalC>0&&unconnCount===0;
 
   const progCard=totalC>0?`<div class="room-prog-card">
-    <div class="rpc-row1">
+    <div class="rpc-row1" style="margin-bottom:8px">
       <b>${t('roomProgTitle')} ${n}:</b>
-      <span class="rpc-badge ${isAllPulled?'done':'pend'}">
-        ${isAllPulled?t('allRoomDone'):t('roomRemaining').replace('{n}',unpulledCount)}
-      </span>
     </div>
-    <div class="pb"><i style="width:${pct}%" class="${pct===100?'full':(pct>60?'ok':'')}"></i><span>${pulledC}/${totalC} (${pct}%)</span></div>
-    <div class="rpc-contrs">
-      <span class="c-tag HDC">HDC: ${contrStats.HDC.p}/${contrStats.HDC.tot} (${contrStats.HDC.un})</span>
-      <span class="c-tag NAUTICS">NAUTICS: ${contrStats.NAUTICS.p}/${contrStats.NAUTICS.tot} (${contrStats.NAUTICS.un})</span>
-      <span class="c-tag ST">ST: ${contrStats.ST.p}/${contrStats.ST.tot} (${contrStats.ST.un})</span>
+    <div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:12px">
+        <span><b>1. ${t('colPull')}:</b></span>
+        <span class="rpc-badge ${isAllPulled?'done':'pend'}">
+          ${isAllPulled?t('allRoomDone'):t('roomRemaining').replace('{n}',unpulledCount)}
+        </span>
+      </div>
+      <div class="pb"><i style="width:${pctPull}%" class="${pctPull===100?'full':(pctPull>60?'ok':'')}"></i><span>${pulledC}/${totalC} (${pctPull}%)</span></div>
+      <div class="rpc-contrs">
+        <span class="c-tag HDC">HDC: ${contrStats.HDC.p}/${contrStats.HDC.tot}</span>
+        <span class="c-tag NAUTICS">NAUTICS: ${contrStats.NAUTICS.p}/${contrStats.NAUTICS.tot}</span>
+        <span class="c-tag ST">ST: ${contrStats.ST.p}/${contrStats.ST.tot}</span>
+      </div>
+    </div>
+    <div style="padding-top:8px;border-top:1px dashed var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:12px">
+        <span><b>2. ${t('colConn')}:</b></span>
+        <span class="rpc-badge ${isAllConn?'done':'amber'}">
+          ${isAllConn?t('allRoomConnDone'):t('roomConnRemaining').replace('{n}',unconnCount)}
+        </span>
+      </div>
+      <div class="pb"><i style="width:${pctConn}%;background:#0284c7" class="${pctConn===100?'full':''}"></i><span>${connC}/${totalC} (${pctConn}%)</span></div>
+      <div class="rpc-contrs">
+        <span class="c-tag HDC">HDC: ${contrStats.HDC.conn}/${contrStats.HDC.tot}</span>
+        <span class="c-tag NAUTICS">NAUTICS: ${contrStats.NAUTICS.conn}/${contrStats.NAUTICS.tot}</span>
+        <span class="c-tag ST">ST: ${contrStats.ST.conn}/${contrStats.ST.tot}</span>
+      </div>
     </div>
   </div>`:'';
 
   const tabsHtml=`<div class="room-tabs" data-r="${n}">
     <button class="rtb ${curTab==='dev'?'on':''}" data-rt="dev">${t('tabDev')} (${r.d.length})</button>
     <button class="rtb ${unpulledCount>0?'rtb-warn ':''}${curTab==='unpulled'?'on':''}" data-rt="unpulled">${t('tabUnpulled')} (${unpulledCount})</button>
+    <button class="rtb ${unconnCount>0?'rtb-amber ':''}${curTab==='unconn'?'on':''}" data-rt="unconn">${t('tabUnconn')} (${unconnCount})</button>
     <button class="rtb ${curTab==='all'?'on':''}" data-rt="all">${t('tabAllCables')} (${totalC})</button>
   </div>`;
 
@@ -1216,6 +1317,11 @@ function panel(n,nomark){
         const c=cableMap[cid]||{};
         const meta=CBL[cid]||[3,0,0,0,'',''];
         const contr=CONTR_NAMES[meta[0]]||'Khác';
+        const isP=meta[1]===1;
+        const cn=meta[3]||0;
+        const pullText=isP?(curLang==='en'?'✓ Pulled':'✓ Đã kéo'):(curLang==='en'?'Chưa kéo':'Chưa kéo');
+        const connText=cn>=2?(curLang==='en'?'✓ 2 ends':'✓ 2 đầu'):(cn===1?(curLang==='en'?'⚡ 1 end':'⚡ 1 đầu'):(curLang==='en'?'No ends':'Chưa đấu'));
+        const connCls=cn>=2?'ok':(cn===1?'warn':'no-conn');
         const fromDev=D.dev[c.f]||['(=?)',''];
         const toDev=D.dev[c.o]||['(=?)',''];
         const fromRm=devRoom[c.f]||meta[4]||'?';
@@ -1223,15 +1329,84 @@ function panel(n,nomark){
         return `<tr class="row-unpulled">
           <td><span class="cl" data-cab="${esc(cid)}"><b>${esc(cid)}</b></span><small>${esc(c.t||'')}</small></td>
           <td class="tc"><span class="c-tag ${contr}">${contr}</span></td>
+          <td class="tc" style="vertical-align:middle;padding:4px 2px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+              <span class="st-pill ${isP?'ok':'no'}">${pullText}</span>
+              <span class="st-pill ${connCls}">${connText}</span>
+            </div>
+          </td>
           <td><span class="dl" data-dv="${c.f}"><b>${esc(fromDev[0])}</b></span><small>${t('room')} ${esc(fromRm)}</small></td>
           <td><span class="dl" data-dv="${c.o}"><b>${esc(toDev[0])}</b></span><small>${t('room')} ${esc(toRm)}</small></td>
         </tr>`;
       }).join('');
 
-      bodyHtml=cFilterBar+`<div class="tw"><table style="min-width:520px">
-        <colgroup><col style="width:130px"><col style="width:75px"><col style="min-width:155px"><col style="min-width:155px"></colgroup>
-        <tr><th>${t('colCableId')}</th><th class="tc">${t('colContr')}</th><th>${t('colFromDev')}</th><th>${t('colToDev')}</th></tr>
-        ${rows||'<tr><td colspan="4" style="text-align:center;padding:10px;color:var(--mut)">Không có dây phù hợp bộ lọc</td></tr>'}
+      bodyHtml=cFilterBar+`<div class="tw"><table style="min-width:580px">
+        <colgroup><col style="width:130px"><col style="width:75px"><col style="width:85px"><col style="min-width:150px"><col style="min-width:150px"></colgroup>
+        <tr><th>${t('colCableId')}</th><th class="tc">${t('colContr')}</th><th class="tc" style="font-size:11px;white-space:nowrap">${t('colPullConn')}</th><th>${t('colFromDev')}</th><th>${t('colToDev')}</th></tr>
+        ${rows||`<tr><td colspan="5" style="text-align:center;padding:10px;color:var(--mut)">${t('noFilterMatch')}</td></tr>`}
+      </table></div>`;
+    }
+  }else if(curTab==='unconn'){
+    if(unconnCount===0){
+      bodyHtml=`<div class="m" style="padding:14px;background:rgba(34,197,94,.1);border:1px solid #22c55e;border-radius:8px;color:#15803d;font-weight:bold;text-align:center">${t('roomAllConnDoneNotice').replace('{n}',totalC)}</div>`;
+    }else{
+      const cFilterBar=`<div class="unpulled-ctrls">
+        <span style="font-size:11px;color:var(--mut)">${t('filterContr')}</span>
+        <button class="rcf ${roomContrFilter==='ALL'?'on':''}" data-rcf="ALL">${t('filterAll')} (${unconnCount})</button>
+        <button class="rcf ${roomContrFilter==='HDC'?'on':''}" data-rcf="HDC">HDC (${contrStats.HDC.unconn})</button>
+        <button class="rcf ${roomContrFilter==='NAUTICS'?'on':''}" data-rcf="NAUTICS">NAUTICS (${contrStats.NAUTICS.unconn})</button>
+        <button class="rcf ${roomContrFilter==='ST'?'on':''}" data-rcf="ST">ST (${contrStats.ST.unconn})</button>
+      </div>
+      <div class="unpulled-ctrls" style="margin-top:-3px">
+        <span style="font-size:11px;color:var(--mut)">${t('colConn')}:</span>
+        <button class="rsf cfb ${roomUnconnSubFilter==='ALL'?'on':''}" data-rsf="ALL">${t('filterAllStatus')} (${unconnCount})</button>
+        <button class="rsf cfb amber ${roomUnconnSubFilter==='1'?'on':''}" data-rsf="1">${t('filterConnOne')} (${connOneC})</button>
+        <button class="rsf cfb warn ${roomUnconnSubFilter==='0'?'on':''}" data-rsf="0">${t('filterUnconnBoth')} (${connZeroC})</button>
+      </div>`;
+
+      const filteredUnconn=unconnCables.filter(cid=>{
+        const meta=CBL[cid]||[3,0,0,0,'',''];
+        if(roomContrFilter!=='ALL'){
+          const cname=CONTR_NAMES[meta[0]]||'Khac';
+          if(cname!==roomContrFilter) return false;
+        }
+        const cn=meta[3]||0;
+        if(roomUnconnSubFilter==='0'&&cn!==0) return false;
+        if(roomUnconnSubFilter==='1'&&cn!==1) return false;
+        return true;
+      });
+
+      const rows=filteredUnconn.map(cid=>{
+        const c=cableMap[cid]||{};
+        const meta=CBL[cid]||[3,0,0,0,'',''];
+        const contr=CONTR_NAMES[meta[0]]||'Khác';
+        const isP=meta[1]===1;
+        const cn=meta[3]||0;
+        const pullText=isP?(curLang==='en'?'✓ Pulled':'✓ Đã kéo'):(curLang==='en'?'Chưa kéo':'Chưa kéo');
+        const connText=cn>=2?(curLang==='en'?'✓ 2 ends':'✓ 2 đầu'):(cn===1?(curLang==='en'?'⚡ 1 end':'⚡ 1 đầu'):(curLang==='en'?'No ends':'Chưa đấu'));
+        const connCls=cn>=2?'ok':(cn===1?'warn':'no-conn');
+        const fromDev=D.dev[c.f]||['(=?)',''];
+        const toDev=D.dev[c.o]||['(=?)',''];
+        const fromRm=devRoom[c.f]||meta[4]||'?';
+        const toRm=devRoom[c.o]||meta[5]||'?';
+        return `<tr class="row-unconn">
+          <td><span class="cl" data-cab="${esc(cid)}"><b>${esc(cid)}</b></span><small>${esc(c.t||'')}</small></td>
+          <td class="tc"><span class="c-tag ${contr}">${contr}</span></td>
+          <td class="tc" style="vertical-align:middle;padding:4px 2px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+              <span class="st-pill ${isP?'ok':'no'}">${pullText}</span>
+              <span class="st-pill ${connCls}">${connText}</span>
+            </div>
+          </td>
+          <td><span class="dl" data-dv="${c.f}"><b>${esc(fromDev[0])}</b></span><small>${t('room')} ${esc(fromRm)}</small></td>
+          <td><span class="dl" data-dv="${c.o}"><b>${esc(toDev[0])}</b></span><small>${t('room')} ${esc(toRm)}</small></td>
+        </tr>`;
+      }).join('');
+
+      bodyHtml=cFilterBar+`<div class="tw"><table style="min-width:580px">
+        <colgroup><col style="width:130px"><col style="width:75px"><col style="width:85px"><col style="min-width:150px"><col style="min-width:150px"></colgroup>
+        <tr><th>${t('colCableId')}</th><th class="tc">${t('colContr')}</th><th class="tc" style="font-size:11px;white-space:nowrap">${t('colPullConn')}</th><th>${t('colFromDev')}</th><th>${t('colToDev')}</th></tr>
+        ${rows||`<tr><td colspan="5" style="text-align:center;padding:10px;color:var(--mut)">${t('noFilterMatch')}</td></tr>`}
       </table></div>`;
     }
   }else if(curTab==='all'){
@@ -1241,13 +1416,29 @@ function panel(n,nomark){
       <button class="rcf ${roomContrFilter==='HDC'?'on':''}" data-rcf="HDC">HDC (${contrStats.HDC.tot})</button>
       <button class="rcf ${roomContrFilter==='NAUTICS'?'on':''}" data-rcf="NAUTICS">NAUTICS (${contrStats.NAUTICS.tot})</button>
       <button class="rcf ${roomContrFilter==='ST'?'on':''}" data-rcf="ST">ST (${contrStats.ST.tot})</button>
+    </div>
+    <div class="unpulled-ctrls" style="margin-top:-3px">
+      <span style="font-size:11px;color:var(--mut)">${t('colStatus')}:</span>
+      <button class="raf cfb ${roomAllStatusFilter==='ALL'?'on':''}" data-raf="ALL">${t('filterAllStatus')} (${totalC})</button>
+      <button class="raf cfb amber ${roomAllStatusFilter==='UNC'?'on':''}" data-raf="UNC">⚡ ${t('tabUnconn')} (${unconnCount})</button>
+      <button class="raf cfb ${roomAllStatusFilter==='C'?'on':''}" data-raf="C">✓ ${t('filterConnFull')} (${connC})</button>
+      <button class="raf cfb warn ${roomAllStatusFilter==='UNP'?'on':''}" data-raf="UNP">⏳ ${t('filterPullPending')} (${unpulledCount})</button>
+      <button class="raf cfb ${roomAllStatusFilter==='P'?'on':''}" data-raf="P">✓ ${t('filterPullDone')} (${pulledC})</button>
     </div>`;
 
     const filtered=roomCables.filter(cid=>{
-      if(roomContrFilter==='ALL')return true;
       const meta=CBL[cid]||[3,0,0,0,'',''];
-      const cname=CONTR_NAMES[meta[0]]||'Khac';
-      return cname===roomContrFilter;
+      if(roomContrFilter!=='ALL'){
+        const cname=CONTR_NAMES[meta[0]]||'Khac';
+        if(cname!==roomContrFilter) return false;
+      }
+      const isP=meta[1]===1;
+      const cn=meta[3]||0;
+      if(roomAllStatusFilter==='UNC'&&cn>=2) return false;
+      if(roomAllStatusFilter==='C'&&cn<2) return false;
+      if(roomAllStatusFilter==='UNP'&&isP) return false;
+      if(roomAllStatusFilter==='P'&&!isP) return false;
+      return true;
     });
 
     const rows=filtered.map(cid=>{
@@ -1263,7 +1454,7 @@ function panel(n,nomark){
       const toDev=D.dev[c.o]||['(=?)',''];
       const fromRm=devRoom[c.f]||meta[4]||'?';
       const toRm=devRoom[c.o]||meta[5]||'?';
-      return `<tr class="${isP?'row-pulled':'row-unpulled'}">
+      return `<tr class="${(cn<2)?'row-unconn':(isP?'row-pulled':'row-unpulled')}">
         <td><span class="cl" data-cab="${esc(cid)}"><b>${esc(cid)}</b></span><small>${esc(c.t||'')}</small></td>
         <td class="tc"><span class="c-tag ${contr}">${contr}</span></td>
         <td class="tc" style="vertical-align:middle;padding:4px 2px">
@@ -1277,8 +1468,8 @@ function panel(n,nomark){
       </tr>`;
     }).join('');
 
-    bodyHtml=cFilterBar+`<div class="tw"><table style="min-width:620px">
-      <colgroup><col style="width:130px"><col style="width:75px"><col style="width:85px"><col style="min-width:160px"><col style="min-width:160px"></colgroup>
+    bodyHtml=cFilterBar+`<div class="tw"><table style="min-width:580px">
+      <colgroup><col style="width:130px"><col style="width:75px"><col style="width:85px"><col style="min-width:150px"><col style="min-width:150px"></colgroup>
       <tr><th>${t('colCableId')}</th><th class="tc">${t('colContr')}</th><th class="tc" style="font-size:11px;white-space:nowrap">${t('colPullConn')}</th><th>${t('colFromDev')}</th><th>${t('colToDev')}</th></tr>
       ${rows||`<tr><td colspan="5" style="text-align:center;padding:10px;color:var(--mut)">${t('noFilterMatch')}</td></tr>`}
     </table></div>`;
@@ -1287,10 +1478,14 @@ function panel(n,nomark){
       bodyHtml='<div class="m">' + t('noDevInRoom') + '</div>';
     }else{
       const pendingDevsCount=r.d.filter(di=>{const st=getDevStats(di);return !st.hasNoCable&&st.unpulled>0}).length;
-      bodyHtml=`<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
-        <input id="f" placeholder="${t('filterDevPh')}" style="flex:1;margin-bottom:0">
+      const unconnDevsCount=r.d.filter(di=>{const st=getDevStats(di);return !st.hasNoCable&&st.unconn>0}).length;
+      bodyHtml=`<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
+        <input id="f" placeholder="${t('filterDevPh')}" style="flex:1;min-width:140px;margin-bottom:0">
         <button id="btn-toggle-pending" class="cfb ${roomOnlyPendingDevs?'warn on':''}">
           ${roomOnlyPendingDevs?t('filterShowAll'):`${t('filterPendingOnly')} (${pendingDevsCount})`}
+        </button>
+        <button id="btn-toggle-unconn" class="cfb ${roomOnlyUnconnDevs?'amber on':''}">
+          ${roomOnlyUnconnDevs?t('filterShowAll'):`${t('filterUnconnOnly')} (${unconnDevsCount})`}
         </button>
       </div>
       <div id="dl"></div>`;
@@ -1305,10 +1500,10 @@ function panel(n,nomark){
     const draw=()=>{
       const k=f?f.value.trim().toLowerCase():'';
       $('#dl').innerHTML=r.d.filter(i=>{
-        if(roomOnlyPendingDevs){
-          const st=getDevStats(i);
-          if(st.hasNoCable||st.unpulled===0)return false;
-        }
+        const st=getDevStats(i);
+        if(st.hasNoCable) return !roomOnlyPendingDevs && !roomOnlyUnconnDevs && (!k || (D.dev[i][0]+' '+D.dev[i][1]).toLowerCase().includes(k));
+        if(roomOnlyPendingDevs && st.unpulled===0) return false;
+        if(roomOnlyUnconnDevs && st.unconn===0) return false;
         return !k||(D.dev[i][0]+' '+D.dev[i][1]).toLowerCase().includes(k);
       }).map(i=>devRow(i,false)).join('');
     };
@@ -1319,6 +1514,15 @@ function panel(n,nomark){
         roomOnlyPendingDevs=!roomOnlyPendingDevs;
         btnP.classList.toggle('on',roomOnlyPendingDevs);
         btnP.textContent=roomOnlyPendingDevs?t('filterShowAll'):`${t('filterPendingOnly')} (${r.d.filter(di=>getDevStats(di).unpulled>0).length})`;
+        draw();
+      };
+    }
+    const btnU=$('#btn-toggle-unconn');
+    if(btnU){
+      btnU.onclick=()=>{
+        roomOnlyUnconnDevs=!roomOnlyUnconnDevs;
+        btnU.classList.toggle('on',roomOnlyUnconnDevs);
+        btnU.textContent=roomOnlyUnconnDevs?t('filterShowAll'):`${t('filterUnconnOnly')} (${r.d.filter(di=>getDevStats(di).unconn>0).length})`;
         draw();
       };
     }
@@ -1333,14 +1537,20 @@ function cabTable(i,filterState){
   let banner='';
   if(st.hasNoCable){
     banner=`<div class="dev-stat-card"><div class="dsc-title">${t('devNoCable')}</div></div>`;
-  }else if(st.isDone){
+  }else if(st.isAllPulled && st.isAllConn){
     banner=`<div class="dev-stat-card is-done">
-      <div class="dsc-title">${t('devAllPulled')} (${st.pulled}/${st.total})</div>
-      <div class="dsc-sub">${t('devAllPulledSub')}</div>
+      <div class="dsc-title">${curLang==='en'?'✓ FULLY PULLED & CONNECTED':'✓ ĐÃ HOÀN TẤT KÉO DÂY & ĐẤU NỐI'} (${st.total}/${st.total})</div>
+      <div class="dsc-sub">${curLang==='en'?'All cables connected to this equipment are pulled and terminated.':'Tất cả cáp kết nối đến thiết bị này đã hoàn thành kéo dây và đấu nối đủ 2 đầu.'}</div>
+    </div>`;
+  }else if(st.isAllPulled){
+    banner=`<div class="dev-stat-card" style="background:rgba(217,119,6,.1);border-color:#f59e0b">
+      <div class="dsc-title" style="color:#d97706">${curLang==='en'?`✓ ALL PULLED (${st.pulled}/${st.total}) · ⚡ ${st.unconn} UNCONNECTED`:`✓ ĐÃ KÉO ĐỦ DÂY (${st.pulled}/${st.total}) · ⚡ CÒN ${st.unconn} DÂY CHƯA ĐẤU`}</div>
+      <div class="dsc-sub">${curLang==='en'?'Cables are pulled. Please verify pending terminations below.':'Đã kéo đủ dây. Vui lòng kiểm tra các dây chưa đấu nối đánh dấu màu cam dưới đây.'}</div>
     </div>`;
   }else{
     banner=`<div class="dev-stat-card is-pending">
-      <div class="dsc-title">${t('devUnpulledBanner').replace('{un}',st.unpulled).replace('{tot}',st.total)}</div>
+      <div class="dsc-title">${t('devUnpulledBanner').replace('{un}',st.unpulled).replace('{tot}',st.total)} · ⚡ ${st.unconn} ${curLang==='en'?'unconn':'chưa đấu'}</div>
+      <div class="dsc-sub">${t('devUnpulledSub')}</div>
     </div>`;
   }
 
@@ -1354,12 +1564,16 @@ function cabTable(i,filterState){
     <button class="cfb ${(!filterState||filterState==='all')?'on':''}" data-cf="all">${t('filterAll')} (${st.total})</button>
     <button class="cfb ${st.unpulled>0?'warn ':''}${filterState==='un'?'on':''}" data-cf="un">${t('unpulled')} (${st.unpulled})</button>
     <button class="cfb ${filterState==='p'?'on':''}" data-cf="p">${t('pulled')} (${st.pulled})</button>
+    <button class="cfb ${st.unconn>0?'amber ':''}${filterState==='unc'?'on':''}" data-cf="unc">${t('tabUnconn')} (${st.unconn})</button>
+    <button class="cfb ${filterState==='c'?'on':''}" data-cf="c">${t('tabConn')} (${st.conn})</button>
   </div>`:'';
 
   const displayCabs=cabs.filter(c=>{
     const meta=CBL[c[0]]||[3,0,0,0,'',''];
     if(filterState==='un')return meta[1]!==1;
     if(filterState==='p')return meta[1]===1;
+    if(filterState==='unc')return (meta[3]||0)<2;
+    if(filterState==='c')return (meta[3]||0)>=2;
     return true;
   });
 
@@ -1373,7 +1587,7 @@ function cabTable(i,filterState){
     const connCls=cn>=2?'ok':(cn===1?'warn':'no-conn');
     const otherDev=D.dev[c[3]]||['?','?'];
     const otherRoom=devRoom[c[3]]||'';
-    return `<tr class="${isP?'row-pulled':'row-unpulled'}">
+    return `<tr class="${(cn<2)?'row-unconn':(isP?'row-pulled':'row-unpulled')}">
       <td>
         <span class="cl" data-cab="${esc(c[0])}"><b>${esc(c[0])}</b></span>
         <small style="display:block;margin:1px 0 2px;line-height:1.2;font-size:10.5px">${esc(c[1])}</small>
@@ -1396,7 +1610,7 @@ function cabTable(i,filterState){
     <table style="width:100%">
       <colgroup><col style="width:100px"><col style="width:80px"><col style="min-width:130px"></colgroup>
       <tr><th>${t('colCableId')}</th><th class="tc" style="font-size:11px;white-space:nowrap">${t('colPullConn')}</th><th>${t('colOtherDev')}</th></tr>
-      ${rows||'<tr><td colspan="3" style="text-align:center;padding:10px;color:var(--mut)">Không có dây phù hợp bộ lọc</td></tr>'}
+      ${rows||`<tr><td colspan="3" style="text-align:center;padding:10px;color:var(--mut)">${t('noFilterMatch')}</td></tr>`}
     </table>
   </div>`}
 
@@ -1405,13 +1619,17 @@ function devRow(i,open){
   let statusBadge='';
   if(st.hasNoCable){
     statusBadge=`<span class="c-badge c-none">${t('noCables')}</span>`;
-  }else if(st.isDone){
-    statusBadge=`<span class="c-badge c-done" title="${st.pulled}/${st.total}">${t('allPulled')} (${st.total})</span>`;
   }else{
-    statusBadge=`<span class="c-badge c-pend" title="${st.unpulled}/${st.total}">${t('remainCabs')} ${st.unpulled}/${st.total}</span>`;
+    const pullBadge = st.isAllPulled
+      ? `<span class="c-badge c-done" title="${t('colPull')}: ${st.pulled}/${st.total}">✓ ${t('colPull')} ${st.pulled}/${st.total}</span>`
+      : `<span class="c-badge c-pend" title="${t('colPull')}: ${st.pulled}/${st.total} (còn ${st.unpulled} dây)">⏳ ${t('colPull')} ${st.pulled}/${st.total}</span>`;
+    const connBadge = st.isAllConn
+      ? `<span class="c-badge c-conn-done" title="${t('colConn')}: ${st.conn}/${st.total}">✓ ${t('colConn')} ${st.conn}/${st.total}</span>`
+      : `<span class="c-badge c-conn-pend" title="${t('colConn')}: ${st.conn}/${st.total} (còn ${st.unconn} dây)">⚡ ${t('colConn')} ${st.conn}/${st.total}</span>`;
+    statusBadge = pullBadge + ' ' + connBadge;
   }
 
-  return `<div class="dv${st.isDone?' is-done':(st.unpulled>0?' is-pending':'')}" data-i="${i}">
+  return `<div class="dv${(st.isAllPulled&&st.isAllConn)?' is-done':((st.unpulled>0||st.unconn>0)?' is-pending':'')}" data-i="${i}">
     <button>
       <span class="n">${(D.cab[i]||[]).length}</span>
       ${statusBadge}
@@ -1442,6 +1660,18 @@ pn.addEventListener('click',e=>{
   const rcf=e.target.closest('.rcf');
   if(rcf){
     roomContrFilter=rcf.dataset.rcf;
+    panel(sel,false);
+    return;
+  }
+  const rsf=e.target.closest('.rsf');
+  if(rsf){
+    roomUnconnSubFilter=rsf.dataset.rsf;
+    panel(sel,false);
+    return;
+  }
+  const raf=e.target.closest('.raf');
+  if(raf){
+    roomAllStatusFilter=raf.dataset.raf;
     panel(sel,false);
     return;
   }
