@@ -560,6 +560,11 @@ def git_commit_and_push(target_week):
         msg = f"feat(prog): cap nhat tien do tuan {target_week} luc {now_str}"
         subprocess.run(['git', '-C', BASE_DIR, 'commit', '-m', msg], check=False)
         res = subprocess.run(['git', '-C', BASE_DIR, 'push', 'origin', 'main'], capture_output=True, text=True)
+        if res.returncode != 0:
+            # Nếu remote có commit mới (vd: cập nhật pins.json từ web), tự động pull merge rồi push lại
+            pull_res = subprocess.run(['git', '-C', BASE_DIR, 'pull', '--no-edit', 'origin', 'main'], capture_output=True, text=True)
+            if pull_res.returncode == 0:
+                res = subprocess.run(['git', '-C', BASE_DIR, 'push', 'origin', 'main'], capture_output=True, text=True)
         if res.returncode == 0:
             print("🚀 Đã tự động đẩy lên GitHub (nhánh main)! Web và điện thoại sẽ nhận bản mới sau 30s.")
         else:
