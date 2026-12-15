@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tsc80-pwa-v19.6';
+const CACHE_NAME = 'tsc80-pwa-v19.7';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
