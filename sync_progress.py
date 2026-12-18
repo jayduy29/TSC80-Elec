@@ -544,14 +544,19 @@ def git_commit_and_push(target_week):
             except Exception as e:
                 print('⚠️ Không thể tăng cache sw.js:', e)
 
-        subprocess.run(
-            ['git', '-C', BASE_DIR, 'add',
-             os.path.basename(OVERVIEW_FILE),
-             os.path.basename(JSON_OUT),
-             os.path.basename(HTML_FILE),
-             os.path.basename(MASTER_FILE)],
-            check=True
-        )
+        files_to_add = [
+            os.path.basename(OVERVIEW_FILE),
+            os.path.basename(JSON_OUT),
+            os.path.basename(HTML_FILE),
+        ]
+        master_name = os.path.basename(MASTER_FILE)
+        tracked_master = subprocess.run(
+            ['git', '-C', BASE_DIR, 'ls-files', '--error-unmatch', master_name],
+            capture_output=True, text=True
+        ).returncode == 0
+        if os.path.exists(MASTER_FILE) or tracked_master:
+            files_to_add.append(master_name)
+        subprocess.run(['git', '-C', BASE_DIR, 'add'] + files_to_add, check=True)
         st = subprocess.run(['git', '-C', BASE_DIR, 'diff', '--cached', '--name-only'], capture_output=True, text=True)
         if not st.stdout.strip():
             print("ℹ️ Không có thay đổi mới nào so với bản trên GitHub. Bỏ qua commit & push.")
@@ -614,8 +619,9 @@ def main():
     wb_ov, col_values = update_overview_from_folder(week_data_map)
     generate_prog_json(wb_ov, col_values)
 
-    if os.path.exists(file_path):
-        sync_cables_to_html(file_path)
+    cable_source = file_path if os.path.exists(file_path) else week_files[sorted(week_files.keys())[-1]][0]
+    if os.path.exists(cable_source):
+        sync_cables_to_html(cable_source)
 
     if not args.no_push:
         print("\n📤 Đang đẩy thay đổi lên GitHub...")
